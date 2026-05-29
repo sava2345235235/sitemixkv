@@ -1,0 +1,221 @@
+<!-- v4.0 - Полный одностраничный сайт: Header, Hero, Gallery, Characteristics, Amenities, Pricing, About Area, Contact -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сдача квартиры в Михайловске — Уютная квартира в центре</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDF8F3',
+                        'cream-dark': '#F5EDE4',
+                        warm: {
+                            50: '#FFFBF7',
+                            100: '#FEF3E4',
+                            200: '#FDE0B8',
+                            300: '#FBCB8C',
+                            400: '#F9B05A',
+                            500: '#E8963A',
+                            600: '#C4752B',
+                            700: '#8B4F1D',
+                            800: '#5C3414',
+                            900: '#3D210E',
+                        },
+                        sage: {
+                            50: '#F4F7F4',
+                            100: '#E6EDE6',
+                            200: '#C8D9C8',
+                            300: '#A3BA9F',
+                            400: '#7B9978',
+                            500: '#5C7D58',
+                            600: '#466447',
+                            700: '#30402E',
+                            800: '#232D22',
+                            900: '#1A2219',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDF8F3; }
+        ::-webkit-scrollbar-thumb { background: #FBCB8C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F9B05A; }
+        
+        html { scroll-behavior: smooth; }
+        
+        /* Subtle animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        
+        /* Gallery hover */
+        .gallery-item {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+        
+        /* Smooth button hover */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        
+        /* Feature card */
+        .feature-card {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .feature-card:hover {
+            border-color: #FBCB8C;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+        
+        /* Pricing card */
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800 antialiased font-sans">
+
+    <!-- ========== SHADER / PATTERN OVERLAY ========== -->
+    <!-- v1.0 - Фоновый паттерн -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-[0.03]"
+         style="background-image: radial-gradient(#C8B89A 1px, transparent 1px); background-size: 30px 30px;">
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <!-- v1.0 - Фиксированная шапка с логотипом и кнопкой -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-warm-300 to-warm-500 flex items-center justify-center shadow-lg shadow-warm-300/30 group-hover:shadow-warm-400/40 transition-all duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span id="logo-name" class="text-xl font-bold text-gray-800 tracking-tight">Уютный дом</span>
+                        <span id="logo-sub" class="block text-xs text-gray-500 font-medium tracking-wide">Михайловск</span>
+                    </div>
+                </a>
+
+                <!-- CTA Button -->
+                <!-- v3.0 - Скролл к контактам -->
+                <a href="#contact" 
+                   class="btn-primary bg-gradient-to-r from-warm-400 to-warm-500 hover:from-warm-500 hover:to-warm-600 text-white px-6 py-2.5 rounded-full font-semibold text-sm shadow-lg shadow-warm-400/30 hover:shadow-warm-500/40 transition-all duration-300 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    Связаться
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <!-- v1.0 - Главный экран с заголовком, описанием и фоновым изображением -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1920&q=80" 
+                 alt="Уютная квартира" 
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-br from-cream/85 via-cream/75 to-warm-100/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-cream/90 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 lg:pt-40 lg:pb-32">
+            <div class="max-w-3xl">
+                <div class="animate-fade-in-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 backdrop-blur-md border border-warm-200/50 shadow-sm mb-8">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-sm font-medium text-gray-700">Свободные даты · г. Михайловск</span>
+                </div>
+
+                <h1 class="animate-fade-in-up delay-100 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-[1.1] tracking-tight mb-6">
+                    Уютная квартира
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-warm-500 to-warm-600">
+                        в самом сердце
+                    </span>
+                    Михайловска
+                </h1>
+
+                <p class="animate-fade-in-up delay-200 text-lg sm:text-xl text-gray-600 leading-relaxed mb-10 max-w-2xl">
+                    Просторная двухкомнатная квартира с современным ремонтом, полным комплектом бытовой техники и всеми удобствами для вашего комфортного отдыха. Идеально для семей, деловых поездок и долгосрочного проживания.
+                </p>
+
+                <div class="animate-fade-in-up delay-300 flex flex-wrap gap-3 mb-12">
+                    <div class="flex items-center gap-2 px-4 py-2.5 bg-white/80 backdrop-blur-sm rounded-2xl border border-warm-100 shadow-sm">
+                        <svg class="w-5 h-5 text-warm-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-700">До 4 гостей</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2.5 bg-white/80 backdrop-blur-sm rounded-2xl border border-warm-100 shadow-sm">
+                        <svg class="w-5 h-5 text-warm-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-700">Рейтинг 4.9</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2.5 bg-white/80 backdrop-blur-sm rounded-2xl border border-warm-100 shadow-sm">
+                        <svg class="w-5 h-5 text-warm-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="text-sm font-medium text-gray-700">Бронирование онлайн</span>
+                    </div>
+                </div>
+
+                <div class="animate-fade-in-up delay-400 flex flex-wrap gap-4">
+                    <!-- v3.0 - Кнопки бронирования и галереи -->
+                    <a href="#contact" 
+                       class="btn-primary bg-gradient-to-r from-warm-400 to-warm-500 hover:from-warm-500 hover:to-warm-600 text-white px-8 py-4 rounded-full font-bold text-base shadow-xl shadow-warm-400/30 hover:shadow-warm-500/40 transition-all duration-300 flex items-center gap-2">
+                        Забронировать
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#gallery" 
+                       class="px-8 py-4 rounded-full font-bold text-base border-2 border-gray-200 bg-white/70 hover:bg-white text-gray-700 hover:border-warm-300 transition-all duration-300 backdrop-blur-sm flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2
